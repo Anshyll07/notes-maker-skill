@@ -1,14 +1,14 @@
 # InkPad Notes Maker Skill (`inkpad`)
 
-A lightweight, cross-platform AI skill & plugin for generating handwritten-style A4 study notes, formula sheets, chemistry reaction guides, and annotated code notebooks using the **InkPad** aesthetic.
+A cross-platform AI skill & plugin for generating polished, offline self-contained A4 handwritten study notes, study plans, formula sheets, chemistry reaction maps, and annotated code notebooks.
 
-## Features
-- **Default Handwriting Font**: `Patrick Hand` (plus all 38 InkPad Google handwriting fonts).
-- **Paper Styles**: `blank`, `ruled` (lines + rose margin), `grid`, `dots`, and `cornell`.
-- **Low-Opacity Pastel Highlights**: Multi-color highlights (`0.25–0.45` opacity) so ink and math stay readable.
-- **Boxes, Frames & Icons**: Callout boxes, `box` / `circle` / `cloud` enclosing frames, dotted dividers, and inline Lucide vector SVG icons.
-- **STEM & Code**: Full **KaTeX** math (`$...$` / `$$...$$`), **mhchem** chemistry reactions (`\ce{...}`), bordered tables, and monospace code cards with handwritten annotations.
-- **A4 PDF Export**: Print-ready HTML + `skills/inkpad/scripts/export_pdf.py` (headless Chrome/Edge).
+## Design & Pipeline Features
+- **Typography**: Bold **`Caveat`** display headings paired with **`Patrick Hand`** body text (16–17px+) and **`JetBrains Mono`** code cards.
+- **Semantic Colour System**: Distinct subject palettes (Maths blue `#1d4ed8`, Physics teal `#0e7490`, Chemistry green `#15803d`) and phase palettes (Violet, Rose, Amber) with solid, 10–15% tint, and border tokens.
+- **Fixed A4 Pages & Paper Textures**: `210mm × 297mm` pages with `.grid`, `.dots`, and `.ruled` backgrounds and bottom-right page numbers.
+- **Structured Study Components**: `.card` (`.t` offset shadow), `.pill`, `.stamp`, `.chip`, 60-day `.cal` calendar grids, `.tt`/`.tr` timetable strips, `.bar` proportion bars, `.flow` step cards with hand-drawn SVG arrows, printable `.log` error tables, `.chk` checkbox lists, highlights, `.note` callouts, labelled SVG `.fig` diagrams, KaTeX/`mhchem`, and `.code` cards.
+- **Offline Self-Contained Build (`scripts/build.py`)**: Pre-renders math/chemistry via Node `katex.renderToString` (`mhchem`) and base64-embeds `Patrick Hand`, `Caveat`, optional `JetBrains Mono`, and only the used KaTeX fonts so output HTML has zero external CDN dependencies.
+- **Playwright PDF Export & Quality Gate (`scripts/export_pdf.py`)**: Exports PDFs with `prefer_css_page_size=True` & `print_background=True`, captures per-page PNG screenshots, checks `scrollHeight == clientHeight`, checks page fill (`>= 85%`), and verifies PDF page count equals `.page` count.
 
 ---
 
@@ -17,90 +17,49 @@ A lightweight, cross-platform AI skill & plugin for generating handwritten-style
 ```text
 .
 ├── plugin.json                        # Antigravity plugin manifest
-├── .claude-plugin/plugin.json         # Claude Code plugin manifest
+├── .claude-plugin/plugin.json         # Claude Desktop / Code plugin manifest
+├── examples/                          # Reference InkPad notes (HTML)
 └── skills/
     └── inkpad/
-        ├── SKILL.md                   # Skill instructions (`inkpad`)
-        ├── assets/template.html       # Base A4 HTML + KaTeX + mhchem shell
-        └── scripts/export_pdf.py      # Headless Chrome/Edge PDF exporter
+        ├── SKILL.md                   # Skill instructions, design rules & markup snippets
+        ├── package.json               # @fontsource/patrick-hand, @fontsource/caveat, @fontsource/jetbrains-mono, katex
+        ├── assets/template.html       # Base A4 design-system HTML shell
+        ├── examples/                  # Bundled reference HTMLs for standalone skill installs
+        └── scripts/
+            ├── build.py               # Offline HTML builder (Node KaTeX + base64 fonts)
+            └── export_pdf.py          # Playwright Chromium PDF exporter + quality checks
 ```
 
 ---
 
-## Installation
+## Installation & Setup
 
-### Quick Install (Universal `skills` CLI)
-If you use [skills.sh](https://skills.sh/) (works across Antigravity, Claude Code, Codex, Cursor, and more):
+### 1. Install Dependencies (for offline builds & Playwright PDF export)
 ```bash
-npx skills add Anshyll07/notes-maker-skill
+cd skills/inkpad && npm install
+pip install playwright && playwright install chromium
 ```
 
----
-
-### 1. Antigravity
-**Option A — Plugin (recommended):**
-Clone into your Antigravity plugins directory:
-- **Windows (PowerShell)**:
+### 2. Add to Your AI Agent
+- **Universal (`skills.sh`)**:
+  ```bash
+  npx skills add Anshyll07/notes-maker-skill
+  ```
+- **Antigravity**:
   ```powershell
   git clone https://github.com/Anshyll07/notes-maker-skill.git "$env:USERPROFILE\.gemini\config\plugins\inkpad"
   ```
-- **macOS / Linux**:
-  ```bash
-  git clone https://github.com/Anshyll07/notes-maker-skill.git ~/.gemini/config/plugins/inkpad
-  ```
-
-**Option B — Standalone Skill only:**
-Copy `skills/inkpad` to `~/.gemini/config/skills/inkpad` (global) or `.agents/skills/inkpad` (project).
+  *(macOS/Linux: `~/.gemini/config/plugins/inkpad`)*
+- **Claude Desktop (Plugins Upload)**:
+  Download `inkpad-plugin.zip` from [Releases](https://github.com/Anshyll07/notes-maker-skill/releases) and upload in **Plugins → Upload local plugin**.
+- **Claude Code / Codex CLI**:
+  Copy `skills/inkpad/` into `~/.claude/skills/inkpad` or `~/.codex/skills/inkpad` (or run `claude plugin add ./notes-maker-skill`).
 
 ---
 
-### 2. Claude (Claude Code, Claude Desktop & claude.ai)
-**Claude Code CLI (Plugin):**
-```bash
-git clone https://github.com/Anshyll07/notes-maker-skill.git
-claude plugin add ./notes-maker-skill
-```
-
-**Claude Code CLI (Skill only):**
-- **macOS / Linux**:
-  ```bash
-  git clone https://github.com/Anshyll07/notes-maker-skill.git /tmp/notes-maker-skill
-  cp -r /tmp/notes-maker-skill/skills/inkpad ~/.claude/skills/inkpad
-  ```
-- **Windows (PowerShell)**:
-  ```powershell
-  git clone https://github.com/Anshyll07/notes-maker-skill.git "$env:TEMP\notes-maker-skill"
-  Copy-Item -Recurse "$env:TEMP\notes-maker-skill\skills\inkpad" "$env:USERPROFILE\.claude\skills\inkpad"
-  ```
-
-**Claude Desktop / claude.ai:**
-1. Zip the `skills/inkpad` folder (`inkpad.zip` containing `SKILL.md`, `assets/`, and `scripts/`).
-2. Open **Settings → Capabilities → Skills → Upload skill** and select `inkpad.zip`.
-
----
-
-### 3. OpenAI Codex CLI
-Copy `skills/inkpad` into your Codex global skills folder (`~/.codex/skills/inkpad`) or a repo's `.agents/skills/inkpad`:
-
-- **macOS / Linux**:
-  ```bash
-  git clone https://github.com/Anshyll07/notes-maker-skill.git /tmp/notes-maker-skill
-  mkdir -p ~/.codex/skills
-  cp -r /tmp/notes-maker-skill/skills/inkpad ~/.codex/skills/inkpad
-  ```
-- **Windows (PowerShell)**:
-  ```powershell
-  git clone https://github.com/Anshyll07/notes-maker-skill.git "$env:TEMP\notes-maker-skill"
-  New-Item -ItemType Directory -Force "$env:USERPROFILE\.codex\skills" | Out-Null
-  Copy-Item -Recurse "$env:TEMP\notes-maker-skill\skills\inkpad" "$env:USERPROFILE\.codex\skills\inkpad"
-  ```
-
----
-
-## Exporting Notes to PDF
-
-Any generated `.html` note can be printed to PDF directly from a browser (`Ctrl+P` / `Cmd+P` → **Save as PDF**) or exported via Chrome/Edge headless:
+## Usage
 
 ```bash
-python skills/inkpad/scripts/export_pdf.py my-notes.html my-notes.pdf
+python skills/inkpad/scripts/build.py notes.html
+python skills/inkpad/scripts/export_pdf.py notes.html notes.pdf --screenshots ./shots
 ```

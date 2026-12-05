@@ -1,7 +1,7 @@
 {
   "name": "inkpad",
   "version": "1.0.0",
-  "description": "Handwritten-style A4 note maker skill using InkPad's features (Patrick Hand font, low-opacity pastel highlights, paper styles, boxes, cloud/circle frames, Lucide icons, tables, code blocks, KaTeX math, mhchem chemistry reactions, and PDF export).",
+  "description": "Handwritten-style A4 note maker skill using Caveat headings, Patrick Hand body text, semantic subject/phase colors, structured study visuals (calendars, timetables, chips, flows, error logs), KaTeX/mhchem, code cards, offline base64 font bundling (build.py), and Playwright PDF export with layout verification.",
   "author": {
     "name": "Anshyll07"
   },
