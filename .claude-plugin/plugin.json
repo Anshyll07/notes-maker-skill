@@ -1,5 +1,10 @@
 {
   "name": "inkpad",
+  "version": "1.1.0",
   "description": "Handwritten-style note maker skill using InkPad's features (Patrick Hand + English/Hindi/Chinese fonts, low-opacity pastel highlights, paper styles, page presets, light/dark mode, boxes, cloud/circle frames, Lucide icons, tables, code blocks, KaTeX math, mhchem & SmilesDrawer chemistry, Rough.js/Mermaid diagrams, validation, and PDF export).",
-  "skills": "./skills/"
+  "author": {
+    "name": "Anshyll07"
+  },
+  "homepage": "https://github.com/Anshyll07/notes-maker-skill",
+  "repository": "https://github.com/Anshyll07/notes-maker-skill"
 }

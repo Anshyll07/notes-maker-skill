@@ -18,7 +18,7 @@ A lightweight, cross-platform AI skill & plugin for generating handwritten-style
 ```text
 .
 ├── plugin.json                        # Antigravity plugin manifest
-├── .claude-plugin/plugin.json         # Claude Code plugin manifest
+├── .claude-plugin/plugin.json         # Claude Desktop / Code plugin manifest
 └── skills/
     └── inkpad/
         ├── SKILL.md                   # Skill instructions (`inkpad`)
@@ -58,28 +58,23 @@ Copy `skills/inkpad` to `~/.gemini/config/skills/inkpad` (global) or `.agents/sk
 
 ---
 
-### 2. Claude (Claude Code, Claude Desktop & claude.ai)
-**Claude Code CLI (Plugin):**
+### 2. Claude (Claude Desktop, claude.ai & Claude Code)
+**Claude Desktop — Plugins Section (1-Click Plugin Zip Upload):**
+1. Download [`inkpad-plugin.zip`](https://github.com/Anshyll07/notes-maker-skill/releases/latest/download/inkpad-plugin.zip) from the latest GitHub Release (contains `.claude-plugin/plugin.json` + `skills/inkpad/` at root).
+2. Open **Plugins → Upload local plugin** (or **Customize → Plugins → Upload**) and select `inkpad-plugin.zip`.
+
+**Claude Desktop / claude.ai — Skills Section (1-Click Skill Zip Upload):**
+1. Download [`inkpad-skill.zip`](https://github.com/Anshyll07/notes-maker-skill/releases/latest/download/inkpad-skill.zip) from the latest GitHub Release.
+2. Open **Settings → Capabilities → Skills → Upload skill** and select `inkpad-skill.zip`.
+
+**Claude Code CLI:**
 ```bash
 git clone https://github.com/Anshyll07/notes-maker-skill.git
 claude plugin add ./notes-maker-skill
 ```
-
-**Claude Code CLI (Skill only):**
-- **macOS / Linux**:
-  ```bash
-  git clone https://github.com/Anshyll07/notes-maker-skill.git /tmp/notes-maker-skill
-  cp -r /tmp/notes-maker-skill/skills/inkpad ~/.claude/skills/inkpad
-  ```
-- **Windows (PowerShell)**:
-  ```powershell
-  git clone https://github.com/Anshyll07/notes-maker-skill.git "$env:TEMP\notes-maker-skill"
-  Copy-Item -Recurse "$env:TEMP\notes-maker-skill\skills\inkpad" "$env:USERPROFILE\.claude\skills\inkpad"
-  ```
-
-**Claude Desktop / claude.ai (1-Click Zip Upload):**
-1. Download [`inkpad-skill.zip`](https://github.com/Anshyll07/notes-maker-skill/releases/latest/download/inkpad-skill.zip) from the latest GitHub Release.
-2. Open **Settings → Capabilities → Skills → Upload skill** and select `inkpad-skill.zip`.
+Or install only the skill to `~/.claude/skills/inkpad`:
+- **macOS / Linux**: `cp -r notes-maker-skill/skills/inkpad ~/.claude/skills/inkpad`
+- **Windows (PowerShell)**: `Copy-Item -Recurse notes-maker-skill\skills\inkpad "$env:USERPROFILE\.claude\skills\inkpad"`
 
 ---
 

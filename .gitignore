@@ -1,5 +1,6 @@
 inkpad-app/
 inkpad-skill.zip
+inkpad-plugin.zip
 __pycache__/
 *.pyc
 .DS_Store
