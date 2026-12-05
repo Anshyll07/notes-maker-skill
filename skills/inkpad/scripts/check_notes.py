@@ -20,7 +20,7 @@ SKIP_TAGS = {"script", "style", "pre", "code", "svg", "title"}
 
 class NoteAuditor(HTMLParser):
     def __init__(self) -> None:
-        super().__init__()
+        super().__init__(convert_charrefs=True)
         self.stack: list[str] = []
         self.page_count = 0
         self.current_page_text = 0
@@ -28,8 +28,35 @@ class NoteAuditor(HTMLParser):
         self.page_depth = 0
         self.empty_pages: list[int] = []
         self.issues: list[str] = []
+        self._buf: list[str] = []
+
+    def _flush_buf(self) -> None:
+        if not self._buf:
+            return
+        data = "".join(self._buf)
+        self._buf.clear()
+
+        if self.in_page and data.strip():
+            self.current_page_text += len(data.strip())
+        if any(t in SKIP_TAGS for t in self.stack):
+            return
+        if not data.strip():
+            return
+
+        stripped = re.sub(r"\$\$.*?\$\$", " ", data, flags=re.S)
+        stripped = re.sub(r"\$[^$\n]+\$", " ", stripped)
+
+        if "$" in stripped:
+            self.issues.append(f"Possible unbalanced '$' delimiter near: {data.strip()[:70]!r}")
+
+        for m in RAW_LATEX_RE.finditer(stripped):
+            self.issues.append(f"Raw LaTeX '{m.group(0)}' outside math delimiters near: {data.strip()[:70]!r}")
+
+        for m in RAW_SUBSUP_RE.finditer(stripped):
+            self.issues.append(f"Plaintext subscript/superscript '{m.group(0)}' outside math near: {data.strip()[:70]!r}")
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self._flush_buf()
         self.stack.append(tag)
         attr_map = dict(attrs)
         classes = (attr_map.get("class") or "").split()
@@ -42,6 +69,7 @@ class NoteAuditor(HTMLParser):
             self.current_page_text += 1
 
     def handle_endtag(self, tag: str) -> None:
+        self._flush_buf()
         if self.in_page and len(self.stack) == self.page_depth and tag == self.stack[-1]:
             if self.current_page_text == 0:
                 self.empty_pages.append(self.page_count)
@@ -53,25 +81,11 @@ class NoteAuditor(HTMLParser):
                     break
 
     def handle_data(self, data: str) -> None:
-        if self.in_page and data.strip():
-            self.current_page_text += len(data.strip())
-        if any(t in SKIP_TAGS for t in self.stack):
-            return
-        if not data.strip():
-            return
+        self._buf.append(data)
 
-        # Strip properly paired $$...$$ and $...$ math regions
-        stripped = re.sub(r"\$\$.*?\$\$", " ", data, flags=re.S)
-        stripped = re.sub(r"\$[^$\n]+\$", " ", stripped)
-
-        if "$" in stripped:
-            self.issues.append(f"Possible unbalanced '$' delimiter near: {data.strip()[:70]!r}")
-
-        for m in RAW_LATEX_RE.finditer(stripped):
-            self.issues.append(f"Raw LaTeX '{m.group(0)}' outside math delimiters near: {data.strip()[:70]!r}")
-
-        for m in RAW_SUBSUP_RE.finditer(stripped):
-            self.issues.append(f"Plaintext subscript/superscript '{m.group(0)}' outside math near: {data.strip()[:70]!r}")
+    def close(self) -> None:
+        self._flush_buf()
+        super().close()
 
 
 def main() -> int:
@@ -87,6 +101,7 @@ def main() -> int:
     html = path.read_text(encoding="utf-8")
     auditor = NoteAuditor()
     auditor.feed(html)
+    auditor.close()
 
     if auditor.page_count == 0:
         auditor.issues.append("No '.page' container found.")
