@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InkPad Handwritten Notes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --font-hand: 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif;
+      --font-code: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+
+      --ink-black: #1c1917;
+      --ink-blue: #1e40af;
+      --ink-red: #dc2626;
+      --ink-green: #16a34a;
+      --ink-purple: #7c3aed;
+      --ink-orange: #ea580c;
+      --ink-cyan: #0284c7;
+      --ink-gray: #57534e;
+
+      --hl-yellow: rgba(254, 240, 138, 0.40);
+      --hl-green: rgba(187, 247, 208, 0.40);
+      --hl-blue: rgba(186, 230, 253, 0.40);
+      --hl-pink: rgba(251, 207, 232, 0.40);
+      --hl-orange: rgba(254, 215, 170, 0.40);
+      --hl-purple: rgba(233, 213, 255, 0.40);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-hand);
+      color: var(--ink-black);
+      background: #e7e5e4;
+      margin: 0;
+      padding: 20px 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 24px auto;
+      padding: 12mm 14mm;
+      background-color: #ffffff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+      position: relative;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+
+    .paper-blank { background-color: #ffffff; }
+    .paper-ruled {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, transparent 74px, #f43f5e 74px, #f43f5e 75.5px, transparent 75.5px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, #e5dfd5 27px, #e5dfd5 28px);
+      background-position: 0 0, 0 48px;
+      padding-left: 88px;
+    }
+    .paper-grid {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, #e7e2d9 0.8px, transparent 0.8px),
+        linear-gradient(to bottom, #e7e2d9 0.8px, transparent 0.8px);
+      background-size: 20px 20px;
+    }
+    .paper-dots {
+      background-color: #ffffff;
+      background-image: radial-gradient(#b8aea2 1.1px, transparent 1.1px);
+      background-size: 20px 20px;
+    }
+    .paper-cornell {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to bottom, transparent 55px, #78716c 55px, #78716c 56.5px, transparent 56.5px),
+        linear-gradient(to right, transparent 180px, #78716c 180px, #78716c 181.5px, transparent 181.5px);
+    }
+
+    mark { color: inherit; padding: 0 4px; border-radius: 4px; }
+    .hl-y { background: var(--hl-yellow); }
+    .hl-g { background: var(--hl-green); }
+    .hl-b { background: var(--hl-blue); }
+    .hl-pk { background: var(--hl-pink); }
+    .hl-o { background: var(--hl-orange); }
+    .hl-p { background: var(--hl-purple); }
+
+    .note-box { border: 1.5px solid #334155; border-radius: 8px; padding: 8px 12px; background: #ffffff; break-inside: avoid; }
+    .note-box.info    { border-color: #3b82f6; background: rgba(239, 246, 255, 0.72); color: #1e3a8a; }
+    .note-box.success { border-color: #10b981; background: rgba(236, 253, 245, 0.72); color: #065f46; }
+    .note-box.warning { border-color: #f59e0b; background: rgba(254, 243, 199, 0.55); color: #92400e; }
+    .note-box.tip     { border-color: #8b5cf6; background: rgba(245, 243, 255, 0.72); color: #4c1d95; }
+    .note-box.trap    { border-color: #e11d48; background: rgba(254, 205, 211, 0.35); color: #881337; }
+
+    .frame-box { display: inline-block; border: 1.5px solid var(--ink-black); border-radius: 6px; padding: 0 6px; }
+    .frame-circle { display: inline-block; border: 1.5px solid var(--ink-blue); border-radius: 999px; padding: 0 10px; }
+    .frame-cloud { position: relative; display: flex; align-items: center; justify-content: center; padding: 14px 24px; break-inside: avoid; }
+    .frame-cloud svg.cloud-bg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+    .frame-cloud .cloud-content { position: relative; z-index: 1; }
+
+    .dotted-sep { border: none; border-top: 1.5px dotted #cbd5e1; margin: 6px 0; }
+
+    .ink-table { width: 100%; border-collapse: collapse; break-inside: avoid; }
+    .ink-table th, .ink-table td { border: 1.5px solid var(--ink-black); padding: 5px 8px; text-align: left; }
+    .ink-table th { background: #dbeafe; }
+
+    .code-card { border: 1.5px solid #334155; border-radius: 8px; background: #f8fafc; overflow: hidden; break-inside: avoid; }
+    .code-header { background: #e2e8f0; padding: 4px 10px; border-bottom: 1.5px solid #334155; font-weight: 700; display: flex; justify-content: space-between; }
+    .code-card pre { font-family: var(--font-code); margin: 0; padding: 8px 12px; overflow-x: auto; }
+    .code-note { border-top: 1.5px dotted #94a3b8; padding: 4px 10px; background: rgba(254, 240, 138, 0.2); }
+
+    .ink-icon { flex-shrink: 0; vertical-align: middle; }
+
+    @page { size: A4 portrait; margin: 6mm; }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .page { width: 100%; min-height: auto; margin: 0; box-shadow: none; }
+      pre { overflow: hidden !important; }
+    }
+  </style>
+</head>
+<body>
+  <section class="page paper-blank">
+    <!-- Agent writes notes here -->
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

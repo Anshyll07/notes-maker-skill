@@ -1,0 +1,5 @@
+{
+  "name": "inkpad",
+  "displayName": "InkPad",
+  "description": "Handwritten-style A4 note maker skill using InkPad's features (Patrick Hand font, low-opacity pastel highlights, paper styles, boxes, cloud/circle frames, Lucide icons, tables, code blocks, KaTeX math, mhchem chemistry reactions, and PDF export)."
+}
