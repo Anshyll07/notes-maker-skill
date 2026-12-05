@@ -7,34 +7,16 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Kalam:wght@400;700&family=Liu+Jian+Mao+Cao&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/smiles-drawer@2/dist/smiles-drawer.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/roughjs@4/bundled/rough.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
 
   <style>
-    @font-face {
-      font-family: 'Hindi Type';
-      src: url('./fonts/Hindi_Type.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Kruti Dev';
-      src: url('./fonts/Kruti_Dev.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
-      font-display: swap;
-    }
-
     :root {
-      --font-hand: 'Patrick Hand', 'Kalam', 'Hindi Type', 'Liu Jian Mao Cao', 'Comic Sans MS', cursive, sans-serif;
+      --font-hand: 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif;
       --font-code: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
 
       --ink-black: #1c1917;
@@ -52,40 +34,6 @@
       --hl-pink: rgba(251, 207, 232, 0.40);
       --hl-orange: rgba(254, 215, 170, 0.40);
       --hl-purple: rgba(233, 213, 255, 0.40);
-
-      --page-bg: #ffffff;
-      --desk-bg: #e7e5e4;
-      --line-color: #e5dfd5;
-      --grid-color: #e7e2d9;
-      --dot-color: #b8aea2;
-      --margin-color: #f43f5e;
-      --cornell-line: #78716c;
-    }
-
-    .theme-dark {
-      --ink-black: #f1f5f9;
-      --ink-blue: #60a5fa;
-      --ink-red: #f87171;
-      --ink-green: #4ade80;
-      --ink-purple: #c084fc;
-      --ink-orange: #fb923c;
-      --ink-cyan: #38bdf8;
-      --ink-gray: #94a3b8;
-
-      --hl-yellow: rgba(250, 204, 21, 0.25);
-      --hl-green: rgba(74, 222, 128, 0.25);
-      --hl-blue: rgba(56, 189, 248, 0.25);
-      --hl-pink: rgba(244, 114, 182, 0.25);
-      --hl-orange: rgba(251, 146, 60, 0.25);
-      --hl-purple: rgba(192, 132, 252, 0.25);
-
-      --page-bg: #15151b;
-      --desk-bg: #0e0e12;
-      --line-color: #262633;
-      --grid-color: #242430;
-      --dot-color: #475569;
-      --margin-color: #fb7185;
-      --cornell-line: #64748b;
     }
 
     * { box-sizing: border-box; }
@@ -93,64 +41,54 @@
     body {
       font-family: var(--font-hand);
       color: var(--ink-black);
-      background: var(--desk-bg);
+      background: #e7e5e4;
       margin: 0;
       padding: 20px 0;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
 
-    .font-hindi { font-family: 'Kalam', 'Hindi Type', sans-serif; }
-    .font-chinese { font-family: 'Liu Jian Mao Cao', cursive, sans-serif; }
-
-    /* ── Page Presets (matching InkPad PAGE_PRESETS) ── */
     .page {
       width: 210mm;
       min-height: 297mm;
       margin: 0 auto 24px auto;
       padding: 12mm 14mm;
-      background-color: var(--page-bg);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      background-color: #ffffff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
       position: relative;
       page-break-after: always;
       break-after: page;
     }
     .page:last-child { page-break-after: auto; break-after: auto; }
-    .page-a4-landscape { width: 297mm; min-height: 210mm; }
-    .page-letter       { width: 8.5in; min-height: 11in; }
-    .page-16-9         { width: 1280px; min-height: 720px; }
-    .page-square       { width: 800px; min-height: 800px; }
 
-    /* ── Paper Styles ── */
-    .paper-blank { background-color: var(--page-bg); }
+    .paper-blank { background-color: #ffffff; }
     .paper-ruled {
-      background-color: var(--page-bg);
+      background-color: #ffffff;
       background-image:
-        linear-gradient(to right, transparent 74px, var(--margin-color) 74px, var(--margin-color) 75.5px, transparent 75.5px),
-        repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, var(--line-color) 27px, var(--line-color) 28px);
+        linear-gradient(to right, transparent 74px, #f43f5e 74px, #f43f5e 75.5px, transparent 75.5px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, #e5dfd5 27px, #e5dfd5 28px);
       background-position: 0 0, 0 48px;
       padding-left: 88px;
     }
     .paper-grid {
-      background-color: var(--page-bg);
+      background-color: #ffffff;
       background-image:
-        linear-gradient(to right, var(--grid-color) 0.8px, transparent 0.8px),
-        linear-gradient(to bottom, var(--grid-color) 0.8px, transparent 0.8px);
+        linear-gradient(to right, #e7e2d9 0.8px, transparent 0.8px),
+        linear-gradient(to bottom, #e7e2d9 0.8px, transparent 0.8px);
       background-size: 20px 20px;
     }
     .paper-dots {
-      background-color: var(--page-bg);
-      background-image: radial-gradient(var(--dot-color) 1.1px, transparent 1.1px);
+      background-color: #ffffff;
+      background-image: radial-gradient(#b8aea2 1.1px, transparent 1.1px);
       background-size: 20px 20px;
     }
     .paper-cornell {
-      background-color: var(--page-bg);
+      background-color: #ffffff;
       background-image:
-        linear-gradient(to bottom, transparent 55px, var(--cornell-line) 55px, var(--cornell-line) 56.5px, transparent 56.5px),
-        linear-gradient(to right, transparent 180px, var(--cornell-line) 180px, var(--cornell-line) 181.5px, transparent 181.5px);
+        linear-gradient(to bottom, transparent 55px, #78716c 55px, #78716c 56.5px, transparent 56.5px),
+        linear-gradient(to right, transparent 180px, #78716c 180px, #78716c 181.5px, transparent 181.5px);
     }
 
-    /* ── Low-Opacity Highlights ── */
     mark { color: inherit; padding: 0 4px; border-radius: 4px; }
     .hl-y { background: var(--hl-yellow); }
     .hl-g { background: var(--hl-green); }
@@ -159,20 +97,12 @@
     .hl-o { background: var(--hl-orange); }
     .hl-p { background: var(--hl-purple); }
 
-    /* ── Boxes & Frames ── */
-    .note-box { border: 1.5px solid #334155; border-radius: 8px; padding: 8px 12px; background: var(--page-bg); break-inside: avoid; }
+    .note-box { border: 1.5px solid #334155; border-radius: 8px; padding: 8px 12px; background: #ffffff; break-inside: avoid; }
     .note-box.info    { border-color: #3b82f6; background: rgba(239, 246, 255, 0.72); color: #1e3a8a; }
     .note-box.success { border-color: #10b981; background: rgba(236, 253, 245, 0.72); color: #065f46; }
     .note-box.warning { border-color: #f59e0b; background: rgba(254, 243, 199, 0.55); color: #92400e; }
     .note-box.tip     { border-color: #8b5cf6; background: rgba(245, 243, 255, 0.72); color: #4c1d95; }
     .note-box.trap    { border-color: #e11d48; background: rgba(254, 205, 211, 0.35); color: #881337; }
-
-    .theme-dark .note-box         { border-color: #475569; background: rgba(30, 30, 42, 0.75); color: #f1f5f9; }
-    .theme-dark .note-box.info    { border-color: #60a5fa; background: rgba(30, 58, 138, 0.25); color: #bfdbfe; }
-    .theme-dark .note-box.success { border-color: #4ade80; background: rgba(6, 95, 70, 0.25); color: #bbf7d0; }
-    .theme-dark .note-box.warning { border-color: #fbbf24; background: rgba(146, 64, 14, 0.25); color: #fde68a; }
-    .theme-dark .note-box.tip     { border-color: #c084fc; background: rgba(76, 29, 149, 0.25); color: #e9d5ff; }
-    .theme-dark .note-box.trap    { border-color: #fb7185; background: rgba(136, 19, 55, 0.25); color: #fecdd3; }
 
     .frame-box { display: inline-block; border: 1.5px solid var(--ink-black); border-radius: 6px; padding: 0 6px; }
     .frame-circle { display: inline-block; border: 1.5px solid var(--ink-blue); border-radius: 999px; padding: 0 10px; }
@@ -181,30 +111,21 @@
     .frame-cloud .cloud-content { position: relative; z-index: 1; }
 
     .dotted-sep { border: none; border-top: 1.5px dotted #cbd5e1; margin: 6px 0; }
-    .theme-dark .dotted-sep { border-top-color: #334155; }
 
-    /* ── Tables ── */
     .ink-table { width: 100%; border-collapse: collapse; break-inside: avoid; }
     .ink-table th, .ink-table td { border: 1.5px solid var(--ink-black); padding: 5px 8px; text-align: left; }
     .ink-table th { background: #dbeafe; }
-    .theme-dark .ink-table th { background: rgba(30, 64, 175, 0.35); }
 
-    /* ── Code Blocks ── */
     .code-card { border: 1.5px solid #334155; border-radius: 8px; background: #f8fafc; overflow: hidden; break-inside: avoid; }
     .code-header { background: #e2e8f0; padding: 4px 10px; border-bottom: 1.5px solid #334155; font-weight: 700; display: flex; justify-content: space-between; }
     .code-card pre { font-family: var(--font-code); margin: 0; padding: 8px 12px; overflow-x: auto; }
     .code-note { border-top: 1.5px dotted #94a3b8; padding: 4px 10px; background: rgba(254, 240, 138, 0.2); }
 
-    .theme-dark .code-card { border-color: #475569; background: #1e1e2a; color: #e2e8f0; }
-    .theme-dark .code-header { background: #262636; border-bottom-color: #475569; color: #f8fafc; }
-    .theme-dark .code-note { border-top-color: #475569; background: rgba(250, 204, 21, 0.14); }
-
     .ink-icon { flex-shrink: 0; vertical-align: middle; }
-    pre.mermaid { background: transparent; border: none; text-align: center; break-inside: avoid; }
 
     @page { size: A4 portrait; margin: 6mm; }
     @media print {
-      body { background: var(--page-bg); padding: 0; }
+      body { background: #ffffff; padding: 0; }
       .page { width: 100%; min-height: auto; margin: 0; box-shadow: none; }
       pre { overflow: hidden !important; }
     }
@@ -217,8 +138,6 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const isDark = document.body.classList.contains('theme-dark');
-
       if (window.renderMathInElement) {
         renderMathInElement(document.body, {
           delimiters: [
@@ -226,30 +145,6 @@
             { left: '$', right: '$', display: false }
           ],
           throwOnError: false
-        });
-      }
-
-      if (window.SmilesDrawer) {
-        document.querySelectorAll('svg[data-smiles]').forEach((el, idx) => {
-          const smiles = el.getAttribute('data-smiles');
-          if (!smiles) return;
-          if (!el.id) el.id = `smiles-svg-${idx}`;
-          const w = parseInt(el.getAttribute('width') || '220', 10);
-          const h = parseInt(el.getAttribute('height') || '160', 10);
-          const theme = el.closest('.theme-dark') || isDark ? 'dark' : 'light';
-          const drawer = new SmilesDrawer.SvgDrawer({ width: w, height: h });
-          SmilesDrawer.parse(smiles, (tree) => {
-            drawer.draw(tree, el.id, theme);
-          });
-        });
-      }
-
-      if (window.mermaid) {
-        mermaid.initialize({
-          startOnLoad: true,
-          look: 'handDrawn',
-          theme: isDark ? 'dark' : 'neutral',
-          themeVariables: { fontFamily: 'Patrick Hand, cursive, sans-serif' }
         });
       }
     });
